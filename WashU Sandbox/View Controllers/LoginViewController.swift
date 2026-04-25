@@ -30,7 +30,7 @@ class LoginViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        errorLabel.text = ""
+        errorLabel.text = "Please enter your email and password then click sign up or login"
     }
     
     //enter email and password
@@ -38,20 +38,25 @@ class LoginViewController: UIViewController {
     @IBAction func loginPressed(_ sender: UIButton) {
         guard let email = emailField.text, !email.isEmpty,
               let password = passwordField.text, !password.isEmpty else {
-            errorLabel.text = "Please enter email and password"
+            errorLabel.text = "Please enter your email and password"
             return
         }
         
+        // If clicked login and email and password filled, try to sign in
         Auth.auth().signIn(withEmail: email, password: password) { [weak self] result, error in
-            if let error = error {
-                self?.errorLabel.text = error.localizedDescription
+            
+            //otherwise return error
+            if error != nil {
+                self?.errorLabel.text = "Incorrect email or password"
                 return
             }
             self?.goToApp()
         }
     }
     
+    //If click sign in, create new user with the email and password used
     @IBAction func signUpPressed(_ sender: UIButton) {
+        
         guard let email = emailField.text, !email.isEmpty,
               let password = passwordField.text, !password.isEmpty else {
             errorLabel.text = "Please enter your email and password"
@@ -67,7 +72,7 @@ class LoginViewController: UIViewController {
         }
     }
     
-    //google sign in
+    // If google sign in button clicked
     
     @IBAction func googleSignInTapped(_ sender: UIButton) {
         
@@ -92,6 +97,7 @@ class LoginViewController: UIViewController {
                 accessToken: user.accessToken.tokenString
             )
             
+            // Sign into app with provided google sign in information
             Auth.auth().signIn(with: credential) { [weak self] result, error in
                 if let error = error {
                     self?.errorLabel.text = error.localizedDescription
@@ -101,23 +107,19 @@ class LoginViewController: UIViewController {
             }
         }
     }
-        
+        //push the home page
         func goToApp() {
-            guard
-                    let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-                    let window = scene.windows.first
+            
+            guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene, let window = scene.windows.first
                 else { return }
+            
             
                let storyboard = UIStoryboard(name: "Main", bundle: nil)
                let tabBar = storyboard.instantiateViewController(withIdentifier: "TabBarController")
             
-           
-
+        
                window.rootViewController = tabBar
-               UIView.transition(with: window,
-                                 duration: 0.4,
-                                 options: .transitionCrossDissolve,
-                                 animations: nil)
+               UIView.transition(with: window, duration: 0.4, options: .transitionCrossDissolve, animations: nil)
         }
     }
 

@@ -21,6 +21,7 @@ struct Archive {
         savedAt: Timestamp = Timestamp(date: Date()),
         blocks: [[String: Any]]
     ) {
+        
         self.id = id
         self.title = title
         self.savedByUserId = savedByUserId

@@ -19,7 +19,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         FirebaseApp.configure()
         
-        UserDefaults.standard.set(false, forKey: "hasSeenOnboarding")
+        //UserDefaults.standard.set(false, forKey: "hasSeenOnboarding")
         let hasSeenOnboarding = UserDefaults.standard.bool(forKey: "hasSeenOnboarding")
         
         

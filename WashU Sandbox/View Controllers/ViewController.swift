@@ -13,6 +13,8 @@ import ARKit
 extension MTKView : RenderDestinationProvider {
 }
 
+
+
 class ViewController: UIViewController, MTKViewDelegate, ARSessionDelegate {
     
     var session: ARSession!
@@ -25,9 +27,10 @@ class ViewController: UIViewController, MTKViewDelegate, ARSessionDelegate {
         LocationManager.shared.requestLocationAccess()
         listenForSharedBlocks()
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0){
-            self.saveTestBlock()
-        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+              
+                   self.saveTestBlock()
+           }
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 4.0) {
             self.loadAllBlocks()
@@ -215,3 +218,4 @@ class ViewController: UIViewController, MTKViewDelegate, ARSessionDelegate {
         }
     }
 }
+

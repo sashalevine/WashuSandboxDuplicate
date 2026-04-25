@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>465924697975-dfb6llo3l2av22fbsfhb8s3a04vs4as8.apps.googleusercontent.com</string>
+	<string>238033352402-875cjg2keuf02mktpu4nndmsdu52cqju.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.465924697975-dfb6llo3l2av22fbsfhb8s3a04vs4as8</string>
+	<string>com.googleusercontent.apps.238033352402-875cjg2keuf02mktpu4nndmsdu52cqju</string>
 	<key>API_KEY</key>
-	<string>AIzaSyCtRZXW7kwvvv1HxuiXw5JrdFvVJxmRNk0</string>
+	<string>AIzaSyAXPRsMxqwRYMjl_mW7kxnzY7u0PqtlCXI</string>
 	<key>GCM_SENDER_ID</key>
-	<string>465924697975</string>
+	<string>238033352402</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>Zix.WashU-Sandbox-1</string>
+	<string>com.sashalevine.WashUSandboxDuplicate</string>
 	<key>PROJECT_ID</key>
-	<string>washusandbox-22ccc</string>
+	<string>washusandboxduplicate</string>
 	<key>STORAGE_BUCKET</key>
-	<string>washusandbox-22ccc.firebasestorage.app</string>
+	<string>washusandboxduplicate.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:465924697975:ios:82cc50798e475b97527b72</string>
+	<string>1:238033352402:ios:447fcb34da9d1652fd9f0b</string>
 </dict>
 </plist>

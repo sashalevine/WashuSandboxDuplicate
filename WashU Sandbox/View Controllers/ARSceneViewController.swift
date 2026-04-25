@@ -13,6 +13,17 @@ class ARSceneViewController: UIViewController, ARSCNViewDelegate, CLLocationMana
     @IBOutlet var sceneView: ARSCNView!
     
     @IBOutlet var blockSelection: UISegmentedControl!
+        
+    @IBAction func placeTestBlock(_ sender: Any) {
+        
+        let randomPosition = SCNVector3(
+               Float.random(in: -0.2...0.2),
+               0,
+               Float.random(in: -0.5 ... -0.3)
+           )
+        placeBlock(at: randomPosition, blockType: currentBlockType)
+           
+    }
     
     let locationManager = CLLocationManager()
     var referenceLocation: CLLocation?  // "Zero point" for the AR world
@@ -47,6 +58,7 @@ class ARSceneViewController: UIViewController, ARSCNViewDelegate, CLLocationMana
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
 
         sceneView.delegate = self
         sceneView.scene = SCNScene()
@@ -71,6 +83,10 @@ class ARSceneViewController: UIViewController, ARSCNViewDelegate, CLLocationMana
 //        preloadBlocks()
         
         loadBlocksFromFirebase()
+        
+
+        print("Counts:", BlockStatsManager.shared.getCounts())
+        
     }
     
     func clearAllBlocks() {
@@ -231,11 +247,16 @@ class ARSceneViewController: UIViewController, ARSCNViewDelegate, CLLocationMana
 
         // Launch the AR scene
         sceneView.session.run(config)
+        SessionManager.shared.startSession()
+
+        
     }
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         sceneView.session.pause() // Saving runtime resource once user exits view
+        
+        SessionManager.shared.endSession()
     }
     
     // CLLocationManagerDelegate methods
@@ -386,6 +407,12 @@ class ARSceneViewController: UIViewController, ARSCNViewDelegate, CLLocationMana
         // Save to firebase
         if !fromFirebase {
             saveBlockToFirebase(containerNode, blockType: blockType)
+            BlockStatsManager.shared.incrementBlock(type: blockType)
+               
+            NotificationCenter.default.post(
+                    name: NSNotification.Name("blockCountUpdated"),
+                    object: nil
+                )
         }
     }
     
@@ -412,6 +439,7 @@ class ARSceneViewController: UIViewController, ARSCNViewDelegate, CLLocationMana
         }
         return node
     }
+    
     
     // May be useful for further implementation
 //    func placeBlockAtGPSCoordinate(latitude: CLLocationDegrees,

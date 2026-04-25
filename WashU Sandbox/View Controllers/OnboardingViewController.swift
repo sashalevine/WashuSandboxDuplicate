@@ -10,6 +10,7 @@ import UIKit
 
 class OnboardingViewController: UIViewController, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
     
+    // Set up view controller page handler
     
     func pageViewController(_ pageViewController: UIPageViewController, viewControllerBefore viewController: UIViewController) -> UIViewController? {
         guard let index = pages.firstIndex(of: viewController), index > 0 else {
@@ -26,6 +27,7 @@ class OnboardingViewController: UIViewController, UIPageViewControllerDataSource
     }
     
     func pageViewController(_ pageViewController: UIPageViewController, didFinishAnimating finished: Bool, previousViewControllers: [UIViewController], transitionCompleted completed: Bool) {
+        
         guard completed, let current = pageViewController.viewControllers?.first,
               let index = pages.firstIndex(of: current) else { return }
         currentIndex = index
@@ -66,6 +68,7 @@ class OnboardingViewController: UIViewController, UIPageViewControllerDataSource
         
         pageViewController.view.translatesAutoresizingMaskIntoConstraints = false
         
+        //add page view controller
         NSLayoutConstraint.activate([pageViewController.view.topAnchor.constraint(equalTo: view.topAnchor),pageViewController.view.leadingAnchor.constraint(equalTo: view.leadingAnchor), pageViewController.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),pageViewController.view.bottomAnchor.constraint(equalTo: view.bottomAnchor)])
         
         pageController.numberOfPages = pages.count
@@ -102,26 +105,26 @@ class OnboardingViewController: UIViewController, UIPageViewControllerDataSource
         }
         
         
-        //     let nextLabel = currentIndex == pages.count - 1 ? "Start Building"  : "Next"
-        
         nextButton.setTitle(nextLabel, for: .normal)
     }
     
     func doneOnboarding() {
-        //the user went thru all the pages
+        //the user went through all the pages
         
         UserDefaults.standard.set(true, forKey: "hasSeenOnboarding")
         
         let storyboard = UIStoryboard(name: "Main", bundle: nil)
         let login = storyboard.instantiateViewController(withIdentifier: "LoginViewController")
         
-        if let window = UIApplication.shared.windows.first {
-            window.rootViewController = login
-            UIView.transition(with: window,
-                              duration: 0.4,
-                              options: .transitionCrossDissolve,
-                              animations: nil)
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+        let window = scene.windows.first else{
+            return
         }
+        
+            window.rootViewController = login
+        
+            UIView.transition(with: window, duration: 0.4, options: .transitionCrossDissolve, animations: nil)
+        
     }
 }
 
